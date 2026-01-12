@@ -1,0 +1,16 @@
+{% comment %}
+  Fitment Badge Component
+  Shows whether a product fits the selected vehicle
+
+  Parameters:
+  - product: Product object
+{% endcomment %}
+
+<div class="evolve-fitment-badge"
+     data-product-id="{{ product.id }}"
+     data-evolve-fitment-badge>
+  <span class="evolve-fitment-badge__loading">Checking fitment...</span>
+</div>
+
+<script src="{{ 'evolve-fitment-badge.js' | asset_url }}" defer></script>
+<link rel="stylesheet" href="{{ 'evolve-fitment-badge.css' | asset_url }}">

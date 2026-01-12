@@ -1,0 +1,50 @@
+{% comment %}
+  Vehicle Selector Component
+  Renders a dropdown-based vehicle selection interface
+{% endcomment %}
+
+<div id="evolve-vehicle-selector" class="evolve-vehicle-selector">
+  <div class="evolve-vehicle-selector__wrapper">
+    <h3 class="evolve-vehicle-selector__title">Select Your Vehicle</h3>
+
+    <form class="evolve-vehicle-selector__form" id="vehicle-selector-form">
+      <div class="evolve-vehicle-selector__field">
+        <label for="vehicle-year">Year</label>
+        <select id="vehicle-year" name="year" required>
+          <option value="">Select Year</option>
+        </select>
+      </div>
+
+      <div class="evolve-vehicle-selector__field">
+        <label for="vehicle-make">Make</label>
+        <select id="vehicle-make" name="make" required disabled>
+          <option value="">Select Make</option>
+        </select>
+      </div>
+
+      <div class="evolve-vehicle-selector__field">
+        <label for="vehicle-model">Model</label>
+        <select id="vehicle-model" name="model" required disabled>
+          <option value="">Select Model</option>
+        </select>
+      </div>
+
+      <button type="submit" class="evolve-vehicle-selector__submit">
+        Find Compatible Products
+      </button>
+    </form>
+
+    <div class="evolve-vehicle-selector__selected" id="vehicle-selected" style="display: none;">
+      <p>Shopping for: <strong id="vehicle-display"></strong></p>
+      <button type="button" id="vehicle-clear">Change Vehicle</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  window.EvolveShopify = window.EvolveShopify || {};
+  window.EvolveShopify.apiUrl = '{{ settings.evolve_api_url | default: "http://localhost:3000" }}';
+</script>
+
+<script src="{{ 'evolve-vehicle-selector.js' | asset_url }}" defer></script>
+<link rel="stylesheet" href="{{ 'evolve-vehicle-selector.css' | asset_url }}">
